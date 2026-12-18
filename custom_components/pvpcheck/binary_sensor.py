@@ -83,6 +83,8 @@ async def async_setup_entry(
 class PvpcheckBinarySensor(PvpcheckEntity, BinarySensorEntity):
     """A PVPCheck binary sensor."""
 
+    _platform_domain = "binary_sensor"
+
     entity_description: PvpcheckBinaryDescription
 
     def _ctx(self) -> Ctx:

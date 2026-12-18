@@ -259,6 +259,8 @@ async def async_setup_entry(
 class PvpcheckSensor(PvpcheckEntity, SensorEntity):
     """A PVPCheck sensor."""
 
+    _platform_domain = "sensor"
+
     entity_description: PvpcheckSensorDescription
     # The hour lists of the price sensor are large and change every day: keep them out of the recorder.
     _unrecorded_attributes = frozenset({"today", "tomorrow"})

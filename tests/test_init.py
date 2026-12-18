@@ -93,10 +93,10 @@ async def test_entities(
         hour_price("2026-12-18", "13:00")
     )
     assert hass.states.get("sensor.pvpcheck_price_level").state in ("cheap", "normal", "expensive")
-    assert hass.states.get("binary_sensor.pvpcheck_tomorrow_s_prices_available").state == "on"
+    assert hass.states.get("binary_sensor.pvpcheck_tomorrow_available").state == "on"
 
     # windows from now on: start at or after the current hour (11:00 UTC)
-    w = hass.states.get("sensor.pvpcheck_cheapest_3_h_left_today")
+    w = hass.states.get("sensor.pvpcheck_cheapest_3h")
     assert datetime.fromisoformat(w.state) >= datetime(2026, 12, 18, 11, 0, tzinfo=UTC)
     assert w.attributes["hours"] == 3
 
@@ -115,7 +115,7 @@ async def test_entities(
         "importacion",
     )
     # per-source shares are disabled by default
-    ent = entity_registry.async_get("sensor.pvpcheck_wind_share")
+    ent = entity_registry.async_get("sensor.pvpcheck_share_eolica")
     assert ent is not None and ent.disabled_by is er.RegistryEntryDisabler.INTEGRATION
 
     assert await hass.config_entries.async_unload(entry.entry_id)
@@ -148,3 +148,24 @@ async def test_api_down_makes_entities_unavailable(
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
     assert hass.states.get("sensor.pvpcheck_price").state == "unavailable"
+
+
+async def test_entity_ids_do_not_depend_on_language(
+    hass: HomeAssistant,
+    mock_api: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """Names are translated, entity IDs stay the same (README examples and the dashboard rely on them)."""
+    freezer.move_to(NOW)
+    await hass.config.async_update(language="es")
+    entry = await setup(hass)
+    ids = {e.entity_id for e in er.async_entries_for_config_entry(entity_registry, entry.entry_id)}
+    assert {"sensor.pvpcheck_price", "sensor.pvpcheck_price_level", "binary_sensor.pvpcheck_in_cheapest_3h"} <= ids
+    assert all(i.split(".", 1)[1].startswith("pvpcheck_") for i in ids)
+    from custom_components.pvpcheck.binary_sensor import BINARY_SENSORS
+    from custom_components.pvpcheck.sensor import SENSORS
+
+    assert ids == {f"sensor.pvpcheck_{d.key}" for d in SENSORS} | {
+        f"binary_sensor.pvpcheck_{d.key}" for d in BINARY_SENSORS
+    }

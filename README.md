@@ -36,36 +36,38 @@ fill in. It needs Home Assistant 2026.3 or newer.
 
 ## Entities
 
-All entities belong to one service device, *PVPCheck*. Times are real instants (shown in your time zone); hours are
+All entities belong to one service device, *PVPCheck*. Their names follow your language (English or Spanish), but
+their **entity IDs are fixed**, `sensor.pvpcheck_<key>` and `binary_sensor.pvpcheck_<key>` (keys below), so the
+examples and the dashboard here work on any installation. Times are real instants (shown in your time zone); hours are
 Spanish peninsula hours, including the 23- and 25-hour days of the clock changes.
 
 ### Sensors
 
-| Entity | State | Attributes |
+| Entity (key) | State | Attributes |
 |---|---|---|
-| Price | Current hour's PVPC price, €/kWh | `start`; `today` and `tomorrow`: every hour with `start`, `end`, `price`, `level`, `renewable` (for charts; not recorded) |
-| Next hour price | €/kWh | |
-| Price level | `cheap` / `normal` / `expensive` | |
-| Today average / minimum / maximum | €/kWh | min/max: `start` |
-| Tomorrow average / minimum / maximum | €/kWh, unknown until published | min/max: `start` |
-| 30-day average | Mean of the daily averages, up to and including today, €/kWh | |
-| Today vs 30-day average | % above (+) or below (−) | |
-| Cheapest hour / 2 h / 3 h left today | Start of the block, from the current hour on | `end`, `hours`, `average_price` |
-| Most expensive hour left today | Start | `end`, `price` |
-| Tomorrow cheapest hour / 2 h / 3 h | Start | `end`, `hours`, `average_price` |
-| Renewable share | % of the current hour's scheduled generation | `today_average`, `tomorrow_average` |
-| Main source | `solar`, `eolica` (wind), `hidraulica` (hydro), `otras_ren`, `nuclear`, `gas` (combined cycle), `cogen`, `bombeo` (pumped storage), `importacion` | `shares`: % per source |
-| Solar / Wind / … share | % per source (9 sensors, **disabled by default**) | |
-| Data generated | When pvpcheck.es last refreshed its data (diagnostic) | |
+| Price (`price`) | Current hour's PVPC price, €/kWh | `start`; `today` and `tomorrow`: every hour with `start`, `end`, `price`, `level`, `renewable` (for charts; not recorded) |
+| Next hour price (`next_hour_price`) | €/kWh | |
+| Price level (`price_level`) | `cheap` / `normal` / `expensive` | |
+| Today average / minimum / maximum (`today_average`, `today_min`, `today_max`) | €/kWh | min/max: `start` |
+| Tomorrow average / minimum / maximum (`tomorrow_average`, `tomorrow_min`, `tomorrow_max`) | €/kWh, unknown until published | min/max: `start` |
+| 30-day average (`average_30d`) | Mean of the daily averages, up to and including today, €/kWh | |
+| Today vs 30-day average (`today_vs_30d`) | % above (+) or below (−) | |
+| Cheapest hour / 2 h / 3 h left today (`cheapest_1h`, `cheapest_2h`, `cheapest_3h`) | Start of the block, from the current hour on | `end`, `hours`, `average_price` |
+| Most expensive hour left today (`most_expensive_hour`) | Start | `end`, `price` |
+| Tomorrow cheapest hour / 2 h / 3 h (`tomorrow_cheapest_1h`, `…_2h`, `…_3h`) | Start | `end`, `hours`, `average_price` |
+| Renewable share (`renewable_share`) | % of the current hour's scheduled generation | `today_average`, `tomorrow_average` |
+| Main source (`main_source`) | `solar`, `eolica` (wind), `hidraulica` (hydro), `otras_ren`, `nuclear`, `gas` (combined cycle), `cogen`, `bombeo` (pumped storage), `importacion` | `shares`: % per source |
+| Solar / Wind / … share (`share_solar`, `share_eolica`, …) | % per source (9 sensors, **disabled by default**) | |
+| Data generated (`last_update`) | When pvpcheck.es last refreshed its data (diagnostic) | |
 
 ### Binary sensors
 
-| Entity | On when |
+| Entity (key) | On when |
 |---|---|
-| Cheap hour | The current hour is *cheap* |
-| Expensive hour | The current hour is *expensive* |
-| In today's cheapest hour / 2 h / 3 h | Now is inside the day's cheapest block of that length. Unlike the "left today" sensors, this block is fixed for the whole day, so the sensor turns on once and off once. Attributes: `start`, `end`, `average_price` |
-| Tomorrow's prices available | Tomorrow's prices are published |
+| Cheap hour (`cheap_hour`) | The current hour is *cheap* |
+| Expensive hour (`expensive_hour`) | The current hour is *expensive* |
+| In today's cheapest hour / 2 h / 3 h (`in_cheapest_1h`, `…_2h`, `…_3h`) | Now is inside the day's cheapest block of that length. Unlike the "left today" sensors, this block is fixed for the whole day, so the sensor turns on once and off once. Attributes: `start`, `end`, `average_price` |
+| Tomorrow's prices available (`tomorrow_available`) | Tomorrow's prices are published |
 
 ### Examples
 
@@ -76,7 +78,7 @@ automation:
   - alias: "Dishwasher in the cheapest 3 h"
     triggers:
       - trigger: state
-        entity_id: binary_sensor.pvpcheck_in_today_s_cheapest_3_h
+        entity_id: binary_sensor.pvpcheck_in_cheapest_3h
         to: "on"
     actions:
       - action: switch.turn_on
@@ -105,8 +107,25 @@ automation:
           entity_id: switch.car_charger
 ```
 
-Entity IDs depend on your Home Assistant's language when the integration is added; check yours under the PVPCheck
-device.
+### Dashboard
+
+![PVPCheck dashboard](docs/dashboard.png)
+
+A ready-made dashboard with Home Assistant's own cards (no extra downloads): the current price, level, renewable share
+and main source; the best windows left today; today's figures with an hour-by-hour table (level and renewable share,
+current hour marked); tomorrow's, shown once published; and 48-hour history graphs.
+
+1. Settings → Dashboards → *Add dashboard* → *New dashboard from scratch*, and open it.
+2. ✏️ (*Edit dashboard*) → ⋮ → *Raw configuration editor*.
+3. Replace everything with [`dashboard/pvpcheck.es.yaml`](dashboard/pvpcheck.es.yaml) (Spanish) or
+   [`dashboard/pvpcheck.en.yaml`](dashboard/pvpcheck.en.yaml) (English), and save.
+
+### Upgrading from 0.1.0
+
+0.1.0 named entity IDs after your language (e.g. `sensor.pvpcheck_precio` on a Spanish installation). 0.1.1 uses the
+fixed IDs above for new installations, but Home Assistant keeps the IDs of entities it already has. To switch to the
+fixed IDs (needed for the dashboard and the examples), delete the PVPCheck integration and add it again: there is
+nothing to configure, only the history of the old entity IDs stays behind. Or rename the entities you use.
 
 ## How it works
 
@@ -156,6 +175,10 @@ that understands it comes first.
 para hoy y mañana, con el nivel de cada hora (barata, normal, cara), los bloques de 1, 2 y 3 horas más baratos, y la
 generación renovable y la fuente principal de cada hora. Sin cuenta ni token.
 
+- **Panel:** copia [`dashboard/pvpcheck.es.yaml`](dashboard/pvpcheck.es.yaml) en un panel nuevo (Ajustes → Paneles →
+  Añadir panel → Nuevo panel desde cero → ✏️ → ⋮ → Editor de configuración en bruto).
+- **Desde la 0.1.0:** los ID de entidad ahora son fijos (`sensor.pvpcheck_price`…) en cualquier idioma. Si instalaste
+  la 0.1.0 con Home Assistant en español, borra la integración y vuelve a añadirla para tenerlos.
 - **Instalación:** Ajustes → Marketplace (Home Assistant 2026.11 o posterior) o HACS → *Repositorios personalizados* →
   `https://github.com/mtnezm/ha-pvpcheck`, tipo *Integración*. Después, Ajustes → Dispositivos y servicios → Añadir
   integración → **PVPCheck**. No hay nada que rellenar.
