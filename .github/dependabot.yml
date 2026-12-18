@@ -1,0 +1,14 @@
+# requirements_test.txt pins pytest-homeassistant to one Home Assistant release: every new release becomes a PR whose
+# CI runs the tests against it. Actions are kept current too.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies]

@@ -169,6 +169,14 @@ website's rules (levels, windows, 30-day average, DST days).
 pvpcheck.es only adds fields within a version; anything else gets a new version, and a release of this integration
 that understands it comes first.
 
+Rules for changes:
+
+- **Entity IDs are part of the interface.** They come from the description keys in `sensor.py` and `binary_sensor.py`
+  (`sensor.pvpcheck_<key>`): renaming a key breaks users' automations and dashboards. Add new keys instead.
+- **`dashboard/*.yaml` are generated:** edit `dashboard/build.py` and run it (a test fails if they're out of date).
+- **Tests run against one Home Assistant release**, pinned in `requirements_test.txt`. Dependabot proposes each new one;
+  merge it when CI passes.
+
 ## En español
 
 **PVPCheck en Home Assistant**: el precio de la luz PVPC (península) hora a hora de [pvpcheck.es](https://pvpcheck.es/),
