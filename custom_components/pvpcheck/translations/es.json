@@ -1,0 +1,160 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PVPCheck",
+        "description": "Añade el precio de la luz PVPC hora a hora (península) de pvpcheck.es: hoy y mañana, horas baratas y caras, los bloques de 1 a 3 horas más baratos y el origen de la electricidad de cada hora. No hace falta cuenta ni token."
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar con pvpcheck.es. Comprueba la conexión a internet de Home Assistant y vuelve a intentarlo.",
+      "unsupported_version": "pvpcheck.es usa un formato de datos más nuevo. Actualiza la integración PVPCheck.",
+      "invalid_data": "pvpcheck.es ha enviado datos que esta integración no puede leer."
+    },
+    "abort": {
+      "single_instance_allowed": "PVPCheck ya está configurado.",
+      "already_configured": "PVPCheck ya está configurado."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "price": {
+        "name": "Precio"
+      },
+      "next_hour_price": {
+        "name": "Precio de la próxima hora"
+      },
+      "price_level": {
+        "name": "Nivel de precio",
+        "state": {
+          "cheap": "Barata",
+          "normal": "Normal",
+          "expensive": "Cara"
+        }
+      },
+      "today_average": {
+        "name": "Media de hoy"
+      },
+      "today_min": {
+        "name": "Mínimo de hoy"
+      },
+      "today_max": {
+        "name": "Máximo de hoy"
+      },
+      "tomorrow_average": {
+        "name": "Media de mañana"
+      },
+      "tomorrow_min": {
+        "name": "Mínimo de mañana"
+      },
+      "tomorrow_max": {
+        "name": "Máximo de mañana"
+      },
+      "average_30d": {
+        "name": "Media de 30 días"
+      },
+      "today_vs_30d": {
+        "name": "Hoy frente a la media de 30 días"
+      },
+      "cheapest_1h": {
+        "name": "Hora más barata que queda hoy"
+      },
+      "cheapest_2h": {
+        "name": "Bloque de 2 h más barato que queda hoy"
+      },
+      "cheapest_3h": {
+        "name": "Bloque de 3 h más barato que queda hoy"
+      },
+      "most_expensive_hour": {
+        "name": "Hora más cara que queda hoy"
+      },
+      "tomorrow_cheapest_1h": {
+        "name": "Hora más barata de mañana"
+      },
+      "tomorrow_cheapest_2h": {
+        "name": "Bloque de 2 h más barato de mañana"
+      },
+      "tomorrow_cheapest_3h": {
+        "name": "Bloque de 3 h más barato de mañana"
+      },
+      "renewable_share": {
+        "name": "Generación renovable"
+      },
+      "main_source": {
+        "name": "Fuente principal",
+        "state": {
+          "solar": "Solar",
+          "eolica": "Eólica",
+          "hidraulica": "Hidráulica",
+          "otras_ren": "Otras renovables",
+          "nuclear": "Nuclear",
+          "gas": "Ciclo combinado (gas)",
+          "cogen": "Cogeneración y otras",
+          "bombeo": "Bombeo",
+          "importacion": "Importación"
+        }
+      },
+      "last_update": {
+        "name": "Datos generados"
+      },
+      "share_solar": {
+        "name": "Solar (%)"
+      },
+      "share_eolica": {
+        "name": "Eólica (%)"
+      },
+      "share_hidraulica": {
+        "name": "Hidráulica (%)"
+      },
+      "share_otras_ren": {
+        "name": "Otras renovables (%)"
+      },
+      "share_nuclear": {
+        "name": "Nuclear (%)"
+      },
+      "share_gas": {
+        "name": "Ciclo combinado (gas) (%)"
+      },
+      "share_cogen": {
+        "name": "Cogeneración y otras (%)"
+      },
+      "share_bombeo": {
+        "name": "Bombeo (%)"
+      },
+      "share_importacion": {
+        "name": "Importación (%)"
+      }
+    },
+    "binary_sensor": {
+      "cheap_hour": {
+        "name": "Hora barata"
+      },
+      "expensive_hour": {
+        "name": "Hora cara"
+      },
+      "in_cheapest_1h": {
+        "name": "En la hora más barata de hoy"
+      },
+      "in_cheapest_2h": {
+        "name": "En el bloque de 2 h más barato de hoy"
+      },
+      "in_cheapest_3h": {
+        "name": "En el bloque de 3 h más barato de hoy"
+      },
+      "tomorrow_available": {
+        "name": "Precios de mañana publicados"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "No se pudo conectar con pvpcheck.es: {error}"
+    },
+    "unsupported_version": {
+      "message": "pvpcheck.es usa el formato de datos {version}, que esta versión de la integración no admite. Actualiza PVPCheck."
+    },
+    "invalid_data": {
+      "message": "pvpcheck.es ha enviado datos que esta integración no puede leer: {error}"
+    }
+  }
+}

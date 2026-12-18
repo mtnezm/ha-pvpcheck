@@ -1,0 +1,160 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PVPCheck",
+        "description": "Adds the hourly PVPC electricity price (Spain, peninsula) from pvpcheck.es: today and tomorrow, cheap and expensive hours, the cheapest blocks of 1 to 3 hours and the generation mix of each hour. No account or token needed."
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach pvpcheck.es. Check the internet connection of Home Assistant and try again.",
+      "unsupported_version": "pvpcheck.es uses a newer data format. Update the PVPCheck integration.",
+      "invalid_data": "pvpcheck.es sent data this integration can't read."
+    },
+    "abort": {
+      "single_instance_allowed": "PVPCheck is already set up.",
+      "already_configured": "PVPCheck is already set up."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "price": {
+        "name": "Price"
+      },
+      "next_hour_price": {
+        "name": "Next hour price"
+      },
+      "price_level": {
+        "name": "Price level",
+        "state": {
+          "cheap": "Cheap",
+          "normal": "Normal",
+          "expensive": "Expensive"
+        }
+      },
+      "today_average": {
+        "name": "Today average"
+      },
+      "today_min": {
+        "name": "Today minimum"
+      },
+      "today_max": {
+        "name": "Today maximum"
+      },
+      "tomorrow_average": {
+        "name": "Tomorrow average"
+      },
+      "tomorrow_min": {
+        "name": "Tomorrow minimum"
+      },
+      "tomorrow_max": {
+        "name": "Tomorrow maximum"
+      },
+      "average_30d": {
+        "name": "30-day average"
+      },
+      "today_vs_30d": {
+        "name": "Today vs 30-day average"
+      },
+      "cheapest_1h": {
+        "name": "Cheapest hour left today"
+      },
+      "cheapest_2h": {
+        "name": "Cheapest 2 h left today"
+      },
+      "cheapest_3h": {
+        "name": "Cheapest 3 h left today"
+      },
+      "most_expensive_hour": {
+        "name": "Most expensive hour left today"
+      },
+      "tomorrow_cheapest_1h": {
+        "name": "Tomorrow cheapest hour"
+      },
+      "tomorrow_cheapest_2h": {
+        "name": "Tomorrow cheapest 2 h"
+      },
+      "tomorrow_cheapest_3h": {
+        "name": "Tomorrow cheapest 3 h"
+      },
+      "renewable_share": {
+        "name": "Renewable share"
+      },
+      "main_source": {
+        "name": "Main source",
+        "state": {
+          "solar": "Solar",
+          "eolica": "Wind",
+          "hidraulica": "Hydro",
+          "otras_ren": "Other renewables",
+          "nuclear": "Nuclear",
+          "gas": "Combined cycle (gas)",
+          "cogen": "Cogeneration and other",
+          "bombeo": "Pumped storage",
+          "importacion": "Imports"
+        }
+      },
+      "last_update": {
+        "name": "Data generated"
+      },
+      "share_solar": {
+        "name": "Solar share"
+      },
+      "share_eolica": {
+        "name": "Wind share"
+      },
+      "share_hidraulica": {
+        "name": "Hydro share"
+      },
+      "share_otras_ren": {
+        "name": "Other renewables share"
+      },
+      "share_nuclear": {
+        "name": "Nuclear share"
+      },
+      "share_gas": {
+        "name": "Combined cycle (gas) share"
+      },
+      "share_cogen": {
+        "name": "Cogeneration and other share"
+      },
+      "share_bombeo": {
+        "name": "Pumped storage share"
+      },
+      "share_importacion": {
+        "name": "Imports share"
+      }
+    },
+    "binary_sensor": {
+      "cheap_hour": {
+        "name": "Cheap hour"
+      },
+      "expensive_hour": {
+        "name": "Expensive hour"
+      },
+      "in_cheapest_1h": {
+        "name": "In today's cheapest hour"
+      },
+      "in_cheapest_2h": {
+        "name": "In today's cheapest 2 h"
+      },
+      "in_cheapest_3h": {
+        "name": "In today's cheapest 3 h"
+      },
+      "tomorrow_available": {
+        "name": "Tomorrow's prices available"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Could not reach pvpcheck.es: {error}"
+    },
+    "unsupported_version": {
+      "message": "pvpcheck.es uses data format {version}, which this version of the integration doesn't support. Update PVPCheck."
+    },
+    "invalid_data": {
+      "message": "pvpcheck.es sent data this integration can't read: {error}"
+    }
+  }
+}

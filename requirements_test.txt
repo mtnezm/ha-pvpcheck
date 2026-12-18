@@ -1,0 +1,2 @@
+# Same version as the Home Assistant the tests run against (pytest-homeassistant pins it exactly).
+pytest-homeassistant==2026.12.2

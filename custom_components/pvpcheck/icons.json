@@ -1,0 +1,150 @@
+{
+  "entity": {
+    "sensor": {
+      "price": {
+        "default": "mdi:currency-eur"
+      },
+      "next_hour_price": {
+        "default": "mdi:clock-end"
+      },
+      "price_level": {
+        "default": "mdi:gauge",
+        "state": {
+          "cheap": "mdi:gauge-low",
+          "normal": "mdi:gauge",
+          "expensive": "mdi:gauge-full"
+        }
+      },
+      "today_average": {
+        "default": "mdi:chart-line-variant"
+      },
+      "today_min": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "today_max": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "tomorrow_average": {
+        "default": "mdi:chart-line-variant"
+      },
+      "tomorrow_min": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "tomorrow_max": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "average_30d": {
+        "default": "mdi:calendar-month"
+      },
+      "today_vs_30d": {
+        "default": "mdi:compare-vertical"
+      },
+      "cheapest_1h": {
+        "default": "mdi:clock-check-outline"
+      },
+      "cheapest_2h": {
+        "default": "mdi:clock-check-outline"
+      },
+      "cheapest_3h": {
+        "default": "mdi:clock-check-outline"
+      },
+      "most_expensive_hour": {
+        "default": "mdi:clock-alert-outline"
+      },
+      "tomorrow_cheapest_1h": {
+        "default": "mdi:calendar-clock"
+      },
+      "tomorrow_cheapest_2h": {
+        "default": "mdi:calendar-clock"
+      },
+      "tomorrow_cheapest_3h": {
+        "default": "mdi:calendar-clock"
+      },
+      "renewable_share": {
+        "default": "mdi:leaf"
+      },
+      "main_source": {
+        "default": "mdi:transmission-tower",
+        "state": {
+          "solar": "mdi:solar-power",
+          "eolica": "mdi:wind-turbine",
+          "hidraulica": "mdi:hydro-power",
+          "otras_ren": "mdi:leaf",
+          "nuclear": "mdi:atom",
+          "gas": "mdi:fire",
+          "cogen": "mdi:factory",
+          "bombeo": "mdi:water-pump",
+          "importacion": "mdi:transmission-tower-import"
+        }
+      },
+      "share_solar": {
+        "default": "mdi:solar-power"
+      },
+      "share_eolica": {
+        "default": "mdi:wind-turbine"
+      },
+      "share_hidraulica": {
+        "default": "mdi:hydro-power"
+      },
+      "share_otras_ren": {
+        "default": "mdi:leaf"
+      },
+      "share_nuclear": {
+        "default": "mdi:atom"
+      },
+      "share_gas": {
+        "default": "mdi:fire"
+      },
+      "share_cogen": {
+        "default": "mdi:factory"
+      },
+      "share_bombeo": {
+        "default": "mdi:water-pump"
+      },
+      "share_importacion": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "last_update": {
+        "default": "mdi:update"
+      }
+    },
+    "binary_sensor": {
+      "cheap_hour": {
+        "default": "mdi:cash-check",
+        "state": {
+          "off": "mdi:cash"
+        }
+      },
+      "expensive_hour": {
+        "default": "mdi:cash-remove",
+        "state": {
+          "off": "mdi:cash"
+        }
+      },
+      "in_cheapest_1h": {
+        "default": "mdi:clock-check",
+        "state": {
+          "off": "mdi:clock-outline"
+        }
+      },
+      "in_cheapest_2h": {
+        "default": "mdi:clock-check",
+        "state": {
+          "off": "mdi:clock-outline"
+        }
+      },
+      "in_cheapest_3h": {
+        "default": "mdi:clock-check",
+        "state": {
+          "off": "mdi:clock-outline"
+        }
+      },
+      "tomorrow_available": {
+        "default": "mdi:calendar-check",
+        "state": {
+          "off": "mdi:calendar-clock"
+        }
+      }
+    }
+  }
+}
