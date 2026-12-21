@@ -1,2 +1,4 @@
 # Same version as the Home Assistant the tests run against (pytest-homeassistant pins it exactly).
-pytest-homeassistant==2026.12.2
+# The [bluetooth] extra pins habluetooth & co. to that release's versions: its autouse fixtures patch them, and the
+# unpinned versions pulled in otherwise can drop what they patch (habluetooth 10 removed util.recover_adapter).
+pytest-homeassistant[bluetooth]==2026.12.2
